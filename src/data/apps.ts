@@ -1,0 +1,451 @@
+import type { AppCategory, AppItem } from "../types";
+
+export const APP_CATEGORY_LABELS: Record<AppCategory, string> = {
+  utilities: "Essenciais e Utilitários",
+  browsers: "Navegadores",
+  communication: "Comunicação e Produtividade",
+  media: "Mídia e Entretenimento",
+  gaming: "Jogos e Monitoramento",
+  dev3d: "Desenvolvimento e 3D",
+  runtimes: "Runtimes e Rede",
+};
+
+export const APPS: AppItem[] = [
+  // Essenciais e Utilitários (14)
+  {
+    id: "7zip.7zip",
+    name: "7-Zip",
+    description: "Compactador leve e gratuito com suporte a .zip, .rar e .7z.",
+    category: "utilities",
+    popular: true,
+  },
+  {
+    id: "M2Team.NanaZip",
+    name: "NanaZip",
+    description: "Fork moderno do 7-Zip integrado ao menu de contexto do Windows 11.",
+    category: "utilities",
+  },
+  {
+    id: "AntibodySoftware.WizTree",
+    name: "WizTree",
+    description: "Analisador ultrarrápido de espaço em disco (lê MFT diretamente).",
+    category: "utilities",
+    popular: true,
+  },
+  {
+    id: "voidtools.Everything",
+    name: "Everything",
+    description: "Busca instantânea de qualquer arquivo no computador em milissegundos.",
+    category: "utilities",
+    popular: true,
+  },
+  {
+    id: "Microsoft.PowerToys",
+    name: "Microsoft PowerToys",
+    description: "Suite de produtividade: FancyZones, PowerToys Run, OCR, Color Picker.",
+    category: "utilities",
+    popular: true,
+  },
+  {
+    id: "Notepad++.Notepad++",
+    name: "Notepad++",
+    description: "Editor de texto e código leve e extremamente rápido.",
+    category: "utilities",
+    popular: true,
+  },
+  {
+    id: "ShareX.ShareX",
+    name: "ShareX",
+    description: "Captura de tela avançada, gravação de GIF/vídeo e anotações.",
+    category: "utilities",
+  },
+  {
+    id: "RevoUninstaller.RevoUninstaller",
+    name: "Revo Uninstaller",
+    description: "Desinstalador profundo que remove sobras no registro e pastas.",
+    category: "utilities",
+  },
+  {
+    id: "Bitwarden.Bitwarden",
+    name: "Bitwarden",
+    description: "Gerenciador de senhas open-source com sincronização criptografada.",
+    category: "utilities",
+  },
+  {
+    id: "Rufus.Rufus",
+    name: "Rufus",
+    description: "Criador de pendrives bootáveis rápido e confiável.",
+    category: "utilities",
+  },
+  {
+    id: "CPUID.CPU-Z",
+    name: "CPU-Z",
+    description: "Informações detalhadas de processador, placa-mãe e memória RAM.",
+    category: "utilities",
+  },
+  {
+    id: "REALiX.HWiNFO",
+    name: "HWiNFO64",
+    description: "Monitoramento técnico completo de sensores, temperaturas e voltagens.",
+    category: "utilities",
+    popular: true,
+  },
+  {
+    id: "AutoHotkey.AutoHotkey",
+    name: "AutoHotkey",
+    description: "Automação de atalhos de teclado, macros e scripts para Windows.",
+    category: "utilities",
+  },
+  {
+    id: "qBittorrent.qBittorrent",
+    name: "qBittorrent",
+    description: "Cliente BitTorrent limpo, open-source e sem anúncios.",
+    category: "utilities",
+  },
+
+  // Navegadores (6)
+  {
+    id: "Google.Chrome",
+    name: "Google Chrome",
+    description: "Navegador mais popular com ampla compatibilidade de extensões.",
+    category: "browsers",
+  },
+  {
+    id: "Brave.Brave",
+    name: "Brave Browser",
+    description: "Baseado em Chromium com bloqueador nativo de anúncios e rastreadores.",
+    category: "browsers",
+    popular: true,
+  },
+  {
+    id: "Mozilla.Firefox",
+    name: "Mozilla Firefox",
+    description: "Navegador independente focado em privacidade e personalização.",
+    category: "browsers",
+  },
+  {
+    id: "Vivaldi.Vivaldi",
+    name: "Vivaldi",
+    description: "Navegador altamente customizável com abas em pilha e painéis laterais.",
+    category: "browsers",
+  },
+  {
+    id: "Zen-Team.Zen-Browser",
+    name: "Zen Browser",
+    description: "Navegador moderno baseado no Firefox focado em produtividade limpa.",
+    category: "browsers",
+  },
+  {
+    id: "LibreWolf.LibreWolf",
+    name: "LibreWolf",
+    description: "Versão endurecida do Firefox sem telemetria e com privacidade máxima.",
+    category: "browsers",
+  },
+
+  // Comunicação e Produtividade (10)
+  {
+    id: "Discord.Discord",
+    name: "Discord",
+    description: "Chat por voz, vídeo e comunidades para jogos e projetos.",
+    category: "communication",
+    popular: true,
+  },
+  {
+    id: "Telegram.TelegramDesktop",
+    name: "Telegram Desktop",
+    description: "Mensageiro rápido baseado na nuvem com suporte a arquivos grandes.",
+    category: "communication",
+  },
+  {
+    id: "9NKSQGP7F2NH",
+    name: "WhatsApp",
+    description: "Aplicativo oficial do WhatsApp Desktop (Microsoft Store).",
+    category: "communication",
+  },
+  {
+    id: "Notion.Notion",
+    name: "Notion",
+    description: "Notas, documentação, bancos de dados e organização pessoal.",
+    category: "communication",
+  },
+  {
+    id: "Obsidian.Obsidian",
+    name: "Obsidian",
+    description: "Base de conhecimento local em Markdown com gráficos e plugins.",
+    category: "communication",
+  },
+  {
+    id: "LibreOffice.LibreOffice",
+    name: "LibreOffice",
+    description: "Suíte de escritório gratuita compatível com Word, Excel e PowerPoint.",
+    category: "communication",
+  },
+  {
+    id: "SumatraPDF.SumatraPDF",
+    name: "SumatraPDF",
+    description: "Leitor minimalista e ultrarrápido de PDF, ePub e quadrinhos.",
+    category: "communication",
+    popular: true,
+  },
+  {
+    id: "SlackTechnologies.Slack",
+    name: "Slack",
+    description: "Comunicação para equipes de trabalho e canais organizados.",
+    category: "communication",
+  },
+  {
+    id: "Zoom.Zoom",
+    name: "Zoom Workplace",
+    description: "Videoconferências e reuniões online.",
+    category: "communication",
+  },
+  {
+    id: "Mozilla.Thunderbird",
+    name: "Thunderbird",
+    description: "Cliente de e-mail completo e gratuito da Mozilla.",
+    category: "communication",
+  },
+
+  // Mídia e Entretenimento (8)
+  {
+    id: "VideoLAN.VLC",
+    name: "VLC Media Player",
+    description: "Reprodutor universal de vídeo e áudio que abre praticamente tudo.",
+    category: "media",
+    popular: true,
+  },
+  {
+    id: "Spotify.Spotify",
+    name: "Spotify",
+    description: "Streaming de música e podcasts.",
+    category: "media",
+    popular: true,
+  },
+  {
+    id: "OBSProject.OBSStudio",
+    name: "OBS Studio",
+    description: "Padrão para gravação de tela em alta qualidade e transmissões ao vivo.",
+    category: "media",
+    popular: true,
+  },
+  {
+    id: "HandBrake.HandBrake",
+    name: "HandBrake",
+    description: "Conversor e compressor poderoso de vídeos MP4/MKV.",
+    category: "media",
+  },
+  {
+    id: "Audacity.Audacity",
+    name: "Audacity",
+    description: "Editor e gravador de áudio gratuito multipista.",
+    category: "media",
+  },
+  {
+    id: "GIMP.GIMP",
+    name: "GIMP",
+    description: "Editor completo de imagens e pintura digital open-source.",
+    category: "media",
+  },
+  {
+    id: "Inkscape.Inkscape",
+    name: "Inkscape",
+    description: "Editor de gráficos vetoriais SVG profissional e gratuito.",
+    category: "media",
+  },
+  {
+    id: "CodecGuide.K-LiteCodecPack.Standard",
+    name: "K-Lite Codec Pack Standard",
+    description: "Pacote completo de codecs de vídeo/áudio com MPC-HC.",
+    category: "media",
+  },
+
+  // Jogos e Monitoramento (8)
+  {
+    id: "Valve.Steam",
+    name: "Steam",
+    description: "Principal plataforma de jogos para PC.",
+    category: "gaming",
+    popular: true,
+  },
+  {
+    id: "EpicGames.EpicGamesLauncher",
+    name: "Epic Games Launcher",
+    description: "Loja e launcher de jogos (Fortnite, Unreal Engine, jogos grátis).",
+    category: "gaming",
+  },
+  {
+    id: "Guru3D.Afterburner",
+    name: "MSI Afterburner",
+    description: "Overclock, curva de ventoinha e overlay de FPS/temperatura com RTSS.",
+    category: "gaming",
+    popular: true,
+  },
+  {
+    id: "GOG.Galaxy",
+    name: "GOG Galaxy",
+    description: "Launcher sem DRM que unifica bibliotecas de jogos.",
+    category: "gaming",
+  },
+  {
+    id: "Ubisoft.Connect",
+    name: "Ubisoft Connect",
+    description: "Launcher oficial para jogos da Ubisoft.",
+    category: "gaming",
+  },
+  {
+    id: "ElectronicArts.EADesktop",
+    name: "EA App",
+    description: "Launcher oficial para jogos da Electronic Arts.",
+    category: "gaming",
+  },
+  {
+    id: "Playnite.Playnite",
+    name: "Playnite",
+    description: "Organizador open-source para todas as suas bibliotecas de jogos.",
+    category: "gaming",
+  },
+  {
+    id: "TechPowerUp.GPU-Z",
+    name: "GPU-Z",
+    description: "Diagnóstico completo de placas de vídeo NVIDIA, AMD e Intel.",
+    category: "gaming",
+  },
+
+  // Desenvolvimento e 3D (13)
+  {
+    id: "Microsoft.VisualStudioCode",
+    name: "Visual Studio Code",
+    description: "Editor de código versátil com vasto ecossistema de extensões.",
+    category: "dev3d",
+    popular: true,
+  },
+  {
+    id: "Git.Git",
+    name: "Git for Windows",
+    description: "Controle de versão distribuído e Git Bash.",
+    category: "dev3d",
+    popular: true,
+  },
+  {
+    id: "GitHub.cli",
+    name: "GitHub CLI",
+    description: "Gerencie pull requests, issues e repositórios pelo terminal.",
+    category: "dev3d",
+  },
+  {
+    id: "Microsoft.WindowsTerminal",
+    name: "Windows Terminal",
+    description: "Terminal moderno com abas, GPU e suporte a PowerShell/WSL.",
+    category: "dev3d",
+    popular: true,
+  },
+  {
+    id: "Python.Python.3.12",
+    name: "Python 3.12",
+    description: "Linguagem Python estável amplamente compatível com IA e automações.",
+    category: "dev3d",
+  },
+  {
+    id: "OpenJS.NodeJS.LTS",
+    name: "Node.js LTS",
+    description: "Runtime JavaScript LTS para aplicações web e ferramentas CLI.",
+    category: "dev3d",
+  },
+  {
+    id: "Docker.DockerDesktop",
+    name: "Docker Desktop",
+    description: "Contêineres e ambientes isolados para desenvolvimento local.",
+    category: "dev3d",
+  },
+  {
+    id: "Postman.Postman",
+    name: "Postman",
+    description: "Testes e documentação de APIs REST e GraphQL.",
+    category: "dev3d",
+  },
+  {
+    id: "DBeaver.DBeaver.Community",
+    name: "DBeaver Community",
+    description: "Cliente universal para bancos SQL (PostgreSQL, MySQL, SQLite).",
+    category: "dev3d",
+  },
+  {
+    id: "BlenderFoundation.Blender",
+    name: "Blender",
+    description: "Suite completa de modelagem 3D, escultura, animação e renderização.",
+    category: "dev3d",
+  },
+  {
+    id: "FreeCAD.FreeCAD",
+    name: "FreeCAD",
+    description: "Modelador CAD paramétrico open-source para engenharia e impressão 3D.",
+    category: "dev3d",
+  },
+  {
+    id: "Gyan.FFmpeg",
+    name: "FFmpeg",
+    description: "Motor essencial de linha de comando para vídeo, áudio e conversão.",
+    category: "dev3d",
+  },
+  {
+    id: "Rustlang.Rustup",
+    name: "Rust (rustup)",
+    description: "Instalador oficial da toolchain Rust.",
+    category: "dev3d",
+  },
+
+  // Runtimes e Rede (8)
+  {
+    id: "Microsoft.VCRedist.2015+.x64",
+    name: "Visual C++ 2015-2022 (x64)",
+    description: "Runtime essencial exigido pela maioria dos jogos e programas modernos.",
+    category: "runtimes",
+    popular: true,
+  },
+  {
+    id: "Microsoft.VCRedist.2015+.x86",
+    name: "Visual C++ 2015-2022 (x86)",
+    description: "Runtime 32-bit para jogos e ferramentas clássicas.",
+    category: "runtimes",
+    popular: true,
+  },
+  {
+    id: "Microsoft.DirectX",
+    name: "DirectX End-User Runtime",
+    description: "Bibliotecas DirectX 9/10/11 exigidas por jogos mais antigos.",
+    category: "runtimes",
+    popular: true,
+  },
+  {
+    id: "Microsoft.DotNet.DesktopRuntime.8",
+    name: ".NET 8 Desktop Runtime",
+    description: "Runtime moderno para aplicativos desktop Windows.",
+    category: "runtimes",
+  },
+  {
+    id: "Microsoft.DotNet.DesktopRuntime.10",
+    name: ".NET 10 Desktop Runtime",
+    description: "Versão mais recente do runtime desktop .NET.",
+    category: "runtimes",
+  },
+  {
+    id: "Cloudflare.Warp",
+    name: "Cloudflare WARP",
+    description: "Túnel DNS/VPN leve para navegação rápida e privada.",
+    category: "runtimes",
+  },
+  {
+    id: "Tailscale.Tailscale",
+    name: "Tailscale",
+    description: "Rede privada mesh simples para conectar seus dispositivos à distância.",
+    category: "runtimes",
+  },
+  {
+    id: "RustDesk.RustDesk",
+    name: "RustDesk",
+    description: "Acesso remoto open-source rápido e alternativo ao AnyDesk/TeamViewer.",
+    category: "runtimes",
+  },
+];
+
+export const APP_MAP = new Map(APPS.map((a) => [a.id, a]));
