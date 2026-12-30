@@ -8,7 +8,7 @@
 
 Baixe a versão compilada diretamente na aba **[Releases](../../releases/latest)**:
 
-- **`WinForge_1.0.6_x64-setup.exe`** — Instalador Windows (NSIS, Português-BR)
+- **`WinForge_1.1.0_x64-setup.exe`** — Instalador Windows (NSIS, Português-BR)
 - **`winforge.exe`** — Executável portátil standalone
 
 ---
@@ -43,7 +43,13 @@ Baixe a versão compilada diretamente na aba **[Releases](../../releases/latest)
 - Essenciais e Utilitários, Navegadores, Comunicação e Produtividade, Mídia e Entretenimento, Jogos e Monitoramento, Desenvolvimento e 3D, Runtimes e Rede.
 - Detecção de apps já instalados (`winget list`) e campo para adicionar qualquer ID Winget personalizado.
 
-### 7. Segurança, Transparência e Exportação `.ps1`
+### 7. Atualizador Automático de Drivers
+- Pesquisa e instala automaticamente **todos os drivers disponíveis online** via API nativa do **Windows Update Agent (WUA)** (`Microsoft.Update.Session`) — sem depender de programas de terceiros.
+- Diagnóstico local de dispositivos com problema/sem driver (`Win32_PnPEntity`) e inventário completo de drivers instalados (`Win32_PnPSignedDriver`) com filtro por classe.
+- Detecção inteligente de utilitários oficiais do fabricante via Winget (`Intel.IntelDriverAndSupportAssistant`, `Dell.CommandUpdate`, `Lenovo.SystemUpdate`).
+- Opção de criar Ponto de Restauração antes da instalação e liberação temporária caso uma política do Windows esteja bloqueando drivers via Windows Update.
+
+### 8. Segurança, Transparência e Exportação `.ps1`
 - Botão `</>` em todos os ajustes e itens de debloat para inspecionar o comando PowerShell exato de aplicação e reversão antes de rodar.
 - Opção **Ponto de restauração antes** na barra inferior.
 - Botão **Reverter** para desfazer ajustes selecionados.
