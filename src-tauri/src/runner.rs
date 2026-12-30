@@ -213,8 +213,23 @@ try {{
             let run_result = if task.kind == "app_install" {
                 let winget_id = task.winget_id.clone().unwrap_or_default().replace('\'', "''");
                 let script = format!(
-                    "winget install --id '{}' -e --silent --accept-package-agreements --accept-source-agreements\nexit $LASTEXITCODE",
-                    winget_id
+                    r#"
+if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {{
+    Write-Output 'Winget não encontrado. Baixando App Installer (Windows virgem)...'
+    $msix = Join-Path $env:TEMP 'Microsoft.DesktopAppInstaller.msixbundle'
+    Invoke-WebRequest -Uri 'https://aka.ms/getwinget' -OutFile $msix -UseBasicParsing
+    Add-AppxPackage -Path $msix -ErrorAction Stop
+    Remove-Item $msix -Force -ErrorAction SilentlyContinue
+}}
+$logOut = Join-Path $env:TEMP ("winforge_wg_" + [guid]::NewGuid().ToString('N') + ".log")
+$wgArgs = @('install', '--id', '{winget_id}', '-e', '--silent', '--accept-package-agreements', '--accept-source-agreements')
+$p = Start-Process -FilePath 'winget.exe' -ArgumentList $wgArgs -WindowStyle Hidden -Wait -PassThru -RedirectStandardOutput $logOut
+if (Test-Path $logOut) {{
+    Get-Content $logOut -ErrorAction SilentlyContinue | Where-Object {{ $_.Trim() -ne '' }} | ForEach-Object {{ Write-Output $_ }}
+    Remove-Item $logOut -Force -ErrorAction SilentlyContinue
+}}
+exit $p.ExitCode
+"#
                 );
                 let app_l = app.clone();
                 let tid = task.id.clone();
@@ -224,8 +239,16 @@ try {{
             } else if task.kind == "app_uninstall" {
                 let winget_id = task.winget_id.clone().unwrap_or_default().replace('\'', "''");
                 let script = format!(
-                    "winget uninstall --id '{}' -e --silent --accept-source-agreements\nexit $LASTEXITCODE",
-                    winget_id
+                    r#"
+$logOut = Join-Path $env:TEMP ("winforge_wg_" + [guid]::NewGuid().ToString('N') + ".log")
+$wgArgs = @('uninstall', '--id', '{winget_id}', '-e', '--silent', '--accept-source-agreements')
+$p = Start-Process -FilePath 'winget.exe' -ArgumentList $wgArgs -WindowStyle Hidden -Wait -PassThru -RedirectStandardOutput $logOut
+if (Test-Path $logOut) {{
+    Get-Content $logOut -ErrorAction SilentlyContinue | Where-Object {{ $_.Trim() -ne '' }} | ForEach-Object {{ Write-Output $_ }}
+    Remove-Item $logOut -Force -ErrorAction SilentlyContinue
+}}
+exit $p.ExitCode
+"#
                 );
                 let app_l = app.clone();
                 let tid = task.id.clone();
