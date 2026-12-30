@@ -431,7 +431,7 @@ export function generateStandaloneScript(opts: {
       const name = APP_MAP.get(id)?.name ?? opts.customAppMap[id] ?? id;
       lines.push(`Write-Host '>>> Instalando: ${name} (${id})' -ForegroundColor Green`);
       lines.push(
-        `winget install --id "${id}" -e --silent --accept-package-agreements --accept-source-agreements --disable-interactivity`
+        `winget install --id "${id}" -e --silent --accept-package-agreements --accept-source-agreements`
       );
       lines.push("");
     }

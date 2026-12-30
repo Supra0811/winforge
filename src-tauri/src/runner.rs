@@ -220,7 +220,6 @@ try {{
                     "--silent".to_string(),
                     "--accept-package-agreements".to_string(),
                     "--accept-source-agreements".to_string(),
-                    "--disable-interactivity".to_string(),
                 ];
                 let app_l = app.clone();
                 let tid = task.id.clone();
@@ -236,7 +235,6 @@ try {{
                     "-e".to_string(),
                     "--silent".to_string(),
                     "--accept-source-agreements".to_string(),
-                    "--disable-interactivity".to_string(),
                 ];
                 let app_l = app.clone();
                 let tid = task.id.clone();
