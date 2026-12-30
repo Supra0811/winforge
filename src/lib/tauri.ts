@@ -1,8 +1,11 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type {
+  DriverInstallRequest,
+  DriverUpdateScanResult,
   ExecutionRequest,
   FinishedEvent,
+  HardwareDriverReport,
   LogEntry,
   SavedProfile,
   SystemInfo,
@@ -109,6 +112,74 @@ export async function apiScanInstalledApps(knownIds: string[]): Promise<string[]
     return ["7zip.7zip", "Discord.Discord", "Valve.Steam", "Microsoft.VisualStudioCode"];
   }
   return invoke<string[]>("scan_installed_apps", { knownIds });
+}
+
+export async function apiScanHardwareDrivers(): Promise<HardwareDriverReport> {
+  if (!isTauriRuntime()) {
+    return {
+      problem_devices: [
+        {
+          name: "Controlador de Rede (Exemplo)",
+          device_class: "Net",
+          device_id: "PCI\\VEN_8086&DEV_0000",
+          error_code: 28,
+          error_label: "Driver não instalado",
+        },
+      ],
+      installed_drivers: [
+        {
+          device_name: "NVIDIA GeForce RTX (Preview)",
+          device_class: "Display",
+          manufacturer: "NVIDIA",
+          driver_version: "32.0.15.6636",
+          driver_date: "2025-02-10",
+          inf_name: "oem12.inf",
+          is_signed: true,
+        },
+      ],
+      vendor_recommendations: [
+        {
+          vendor: "Intel",
+          name: "Intel Driver & Support Assistant",
+          winget_id: "Intel.IntelDriverAndSupportAssistant",
+          reason: "Hardware Intel detectado (chipset, gráfico ou rede).",
+        },
+      ],
+      wu_drivers_blocked_by_policy: false,
+      wu_service_status: "Running",
+    };
+  }
+  return invoke<HardwareDriverReport>("scan_hardware_drivers");
+}
+
+export async function apiScanDriverUpdates(): Promise<DriverUpdateScanResult> {
+  if (!isTauriRuntime()) {
+    return {
+      updates: [
+        {
+          update_id: "preview-1",
+          title: "Intel - Net - 23.100.0.4 (Preview)",
+          driver_class: "Network",
+          manufacturer: "Intel",
+          provider: "Intel",
+          driver_date: "2025-03-01",
+          size_mb: 18.4,
+          is_mandatory: true,
+          reboot_required: false,
+        },
+      ],
+      wu_drivers_blocked_by_policy: false,
+      checked_at: "Prévia",
+    };
+  }
+  return invoke<DriverUpdateScanResult>("scan_driver_updates");
+}
+
+export async function apiInstallDriverUpdates(request: DriverInstallRequest): Promise<void> {
+  if (!isTauriRuntime()) {
+    throw new Error("A atualização real de drivers só funciona no WinForge.exe.");
+  }
+  return invoke("install_driver_updates", { request });
 }
 
 export async function apiExecuteQueue(request: ExecutionRequest): Promise<void> {

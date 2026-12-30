@@ -1,6 +1,6 @@
 [package]
 name = "winforge"
-version = "1.0.6"
+version = "1.1.0"
 description = "WinForge — Debloat, otimização, auto-configuração e instalador de aplicativos para Windows"
 authors = ["WinForge"]
 edition = "2021"

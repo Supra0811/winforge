@@ -280,6 +280,13 @@ export function OverviewPage({
                 action: () => onRunMaintenance("repair_winget"),
               },
               {
+                id: "drivers",
+                title: "Atualizar drivers",
+                desc: "Pesquisa e instala todos os drivers online automaticamente",
+                icon: Cpu,
+                action: () => onNavigate("drivers"),
+              },
+              {
                 id: "explorer",
                 title: "Reiniciar Explorer",
                 desc: "Aplica mudanças na barra e menu de contexto",

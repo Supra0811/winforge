@@ -3,6 +3,7 @@ import { ActionDock } from "./components/ActionDock";
 import { AppsPage } from "./components/AppsPage";
 import { ConsoleView } from "./components/ConsoleDrawer";
 import { DebloatPage } from "./components/DebloatPage";
+import { DriversPage } from "./components/DriversPage";
 import { OverviewPage } from "./components/OverviewPage";
 import { ProfilesPage } from "./components/ProfilesPage";
 import { Sidebar } from "./components/Sidebar";
@@ -19,12 +20,15 @@ import {
   apiExecuteQueue,
   apiExportPs1,
   apiGetSystemInfo,
+  apiInstallDriverUpdates,
   apiListProfiles,
   apiRelaunchAsAdmin,
   apiRestartExplorer,
   apiRunMaintenance,
   apiSaveProfile,
   apiScanBloatware,
+  apiScanDriverUpdates,
+  apiScanHardwareDrivers,
   apiScanInstalledApps,
   apiScanTweakStates,
   subscribeRunnerEvents,
@@ -32,7 +36,10 @@ import {
 import type {
   AppItem,
   BloatwareItem,
+  DriverUpdateItem,
+  DriverUpdateScanResult,
   ExecutionTask,
+  HardwareDriverReport,
   LogEntry,
   NavTab,
   PresetProfile,
@@ -40,6 +47,7 @@ import type {
   SystemInfo,
   TaskStatusEvent,
   TweakItem,
+  VendorRecommendation,
 } from "./types";
 
 interface Toast {
@@ -68,6 +76,12 @@ export default function App() {
   const [savedProfiles, setSavedProfiles] = useState<SavedProfile[]>([]);
   const [createRestorePoint, setCreateRestorePoint] = useState(true);
   const [restartExplorer, setRestartExplorer] = useState(true);
+
+  const [hardwareReport, setHardwareReport] = useState<HardwareDriverReport | null>(null);
+  const [loadingHardware, setLoadingHardware] = useState(false);
+  const [driverScan, setDriverScan] = useState<DriverUpdateScanResult | null>(null);
+  const [scanningDrivers, setScanningDrivers] = useState(false);
+  const [selectedDriverIds, setSelectedDriverIds] = useState<Set<string>>(new Set());
 
   const [running, setRunning] = useState(false);
   const [consoleOpen, setConsoleOpen] = useState(false);
@@ -124,12 +138,99 @@ export default function App() {
     }
   }, [notify]);
 
+  const loadHardwareDrivers = useCallback(async () => {
+    setLoadingHardware(true);
+    try {
+      const report = await apiScanHardwareDrivers();
+      setHardwareReport(report);
+    } catch (err) {
+      notify("error", `Erro ao ler drivers locais: ${String(err)}`);
+    } finally {
+      setLoadingHardware(false);
+    }
+  }, [notify]);
+
+  const handleScanDriversOnline = useCallback(async () => {
+    setScanningDrivers(true);
+    try {
+      const res = await apiScanDriverUpdates();
+      setDriverScan(res);
+      setSelectedDriverIds(new Set(res.updates.map((u) => u.update_id)));
+      if (res.updates.length === 0) {
+        notify("ok", "Todos os drivers já estão atualizados.");
+      } else {
+        notify("ok", `${res.updates.length} atualização(ões) de driver encontrada(s).`);
+      }
+    } catch (err) {
+      notify("error", String(err));
+      pushLog({
+        timestamp: new Date().toLocaleTimeString("pt-BR"),
+        level: "error",
+        message: String(err),
+      });
+      setConsoleOpen(true);
+    } finally {
+      setScanningDrivers(false);
+    }
+  }, [notify, pushLog]);
+
+  const runDriverInstall = useCallback(
+    async (updateIds: string[] | null) => {
+      setConsoleOpen(true);
+      try {
+        await apiInstallDriverUpdates({
+          update_ids: updateIds,
+          create_restore_point: createRestorePoint,
+        });
+      } catch (err) {
+        notify("error", String(err));
+        pushLog({
+          timestamp: new Date().toLocaleTimeString("pt-BR"),
+          level: "error",
+          message: String(err),
+        });
+      }
+    },
+    [createRestorePoint, notify, pushLog]
+  );
+
+  const handleInstallVendorTool = useCallback(
+    (tool: VendorRecommendation) => {
+      const task: ExecutionTask = {
+        id: `app:${tool.winget_id}`,
+        label: `Instalar: ${tool.name}`,
+        kind: "app_install",
+        winget_id: tool.winget_id,
+        requires_admin: false,
+      };
+      void (async () => {
+        setConsoleOpen(true);
+        try {
+          await apiExecuteQueue({
+            tasks: [task],
+            create_restore_point: false,
+            restart_explorer: false,
+          });
+        } catch (err) {
+          notify("error", String(err));
+        }
+      })();
+    },
+    [notify]
+  );
+
   useEffect(() => {
     void runFullScan();
     apiListProfiles()
       .then(setSavedProfiles)
       .catch(() => {});
   }, [runFullScan]);
+
+  useEffect(() => {
+    if (activeTab === "drivers" && !hardwareReport && !loadingHardware) {
+      void loadHardwareDrivers();
+    }
+  }, [activeTab, hardwareReport, loadingHardware, loadHardwareDrivers]);
 
   useEffect(() => {
     let cleanup: (() => void) | undefined;
@@ -193,8 +294,11 @@ export default function App() {
       performance,
       debloat: selectedBloat.size,
       apps: selectedApps.size,
+      drivers:
+        (driverScan ? driverScan.updates.length : 0) +
+        (hardwareReport ? hardwareReport.problem_devices.length : 0),
     };
-  }, [selectedTweaks, selectedBloat, selectedApps]);
+  }, [selectedTweaks, selectedBloat, selectedApps, driverScan, hardwareReport]);
 
   const appearanceTweaks = useMemo(() => TWEAKS.filter((t) => t.category === "appearance"), []);
   const privacyTweaks = useMemo(() => TWEAKS.filter((t) => t.category === "privacy"), []);
@@ -575,6 +679,29 @@ export default function App() {
                 removeMany(setSelectedApps, [id]);
               }}
               onInstallOne={handleInstallOneApp}
+            />
+          )}
+
+          {activeTab === "drivers" && (
+            <DriversPage
+              systemInfo={systemInfo}
+              hardwareReport={hardwareReport}
+              loadingHardware={loadingHardware}
+              driverScan={driverScan}
+              scanningDrivers={scanningDrivers}
+              selectedDriverIds={selectedDriverIds}
+              searchQuery={searchQuery}
+              running={running}
+              onElevate={() => void handleElevate()}
+              onRefreshHardware={() => void loadHardwareDrivers()}
+              onScanOnline={() => void handleScanDriversOnline()}
+              onAutoUpdateAll={() => void runDriverInstall(null)}
+              onInstallSelected={() => void runDriverInstall(Array.from(selectedDriverIds))}
+              onInstallOne={(item: DriverUpdateItem) => void runDriverInstall([item.update_id])}
+              onToggleSelectDriver={(id) => toggleSet(setSelectedDriverIds, id)}
+              onSelectAllDrivers={(ids) => setSelectedDriverIds(new Set(ids))}
+              onClearSelectedDrivers={() => setSelectedDriverIds(new Set())}
+              onInstallVendorTool={handleInstallVendorTool}
             />
           )}
 

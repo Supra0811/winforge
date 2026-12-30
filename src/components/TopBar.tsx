@@ -36,6 +36,10 @@ const TAB_TITLES: Record<NavTab, { title: string; subtitle: string }> = {
     title: "Instalador de aplicativos",
     subtitle: "Instalação silenciosa em lote via Winget com pacotes verificados",
   },
+  drivers: {
+    title: "Atualizador automático de drivers",
+    subtitle: "Pesquisa e instala todos os drivers disponíveis online pelo Windows Update",
+  },
   profiles: {
     title: "Perfis salvos e script PowerShell",
     subtitle: "Salve suas combinações favoritas ou exporte um arquivo .ps1 autônomo",
@@ -56,7 +60,7 @@ export function TopBar({
   onElevate,
 }: TopBarProps) {
   const meta = TAB_TITLES[activeTab];
-  const showSearch = ["appearance", "privacy", "performance", "debloat", "apps"].includes(
+  const showSearch = ["appearance", "privacy", "performance", "debloat", "apps", "drivers"].includes(
     activeTab
   );
 

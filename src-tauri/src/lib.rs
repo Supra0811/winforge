@@ -1,3 +1,4 @@
+mod drivers;
 mod profiles;
 mod ps;
 mod runner;
@@ -20,6 +21,9 @@ pub fn run() {
             scanner::scan_tweak_states,
             scanner::scan_installed_bloatware,
             scanner::scan_installed_apps,
+            drivers::scan_hardware_drivers,
+            drivers::scan_driver_updates,
+            drivers::install_driver_updates,
             runner::execute_queue,
             runner::cancel_execution,
             profiles::list_profiles,

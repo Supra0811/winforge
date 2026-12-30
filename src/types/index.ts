@@ -24,6 +24,7 @@ export type NavTab =
   | "performance"
   | "debloat"
   | "apps"
+  | "drivers"
   | "profiles"
   | "console";
 
@@ -149,4 +150,60 @@ export interface MaintenanceAction {
   name: string;
   description: string;
   requiresAdmin: boolean;
+}
+
+export interface ProblemDevice {
+  name: string;
+  device_class: string;
+  device_id: string;
+  error_code: number;
+  error_label: string;
+}
+
+export interface InstalledDriver {
+  device_name: string;
+  device_class: string;
+  manufacturer: string;
+  driver_version: string;
+  driver_date: string;
+  inf_name: string;
+  is_signed: boolean;
+}
+
+export interface VendorRecommendation {
+  vendor: string;
+  name: string;
+  winget_id: string;
+  reason: string;
+}
+
+export interface HardwareDriverReport {
+  problem_devices: ProblemDevice[];
+  installed_drivers: InstalledDriver[];
+  vendor_recommendations: VendorRecommendation[];
+  wu_drivers_blocked_by_policy: boolean;
+  wu_service_status: string;
+}
+
+export interface DriverUpdateItem {
+  update_id: string;
+  title: string;
+  driver_class: string;
+  manufacturer: string;
+  provider: string;
+  driver_date: string;
+  size_mb: number;
+  is_mandatory: boolean;
+  reboot_required: boolean;
+}
+
+export interface DriverUpdateScanResult {
+  updates: DriverUpdateItem[];
+  wu_drivers_blocked_by_policy: boolean;
+  checked_at: string;
+}
+
+export interface DriverInstallRequest {
+  update_ids: string[] | null;
+  create_restore_point: boolean;
 }

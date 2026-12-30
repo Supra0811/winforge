@@ -1,5 +1,6 @@
 import {
   Bookmark,
+  Cpu,
   Gauge,
   LayoutDashboard,
   PackagePlus,
@@ -21,6 +22,7 @@ interface SidebarProps {
     performance: number;
     debloat: number;
     apps: number;
+    drivers: number;
   };
   running: boolean;
   onCreateRestorePoint: () => void;
@@ -39,6 +41,7 @@ const NAV_ITEMS: Array<{
   { id: "performance", label: "Desempenho e Jogos", icon: Gauge, countKey: "performance" },
   { id: "debloat", label: "Debloat (AppX)", icon: Trash2, countKey: "debloat" },
   { id: "apps", label: "Instalar Apps", icon: PackagePlus, countKey: "apps" },
+  { id: "drivers", label: "Drivers", icon: Cpu, countKey: "drivers" },
   { id: "profiles", label: "Perfis e Exportar", icon: Bookmark },
   { id: "console", label: "Console", icon: Terminal },
 ];
