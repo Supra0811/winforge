@@ -29,7 +29,12 @@ pub async fn get_system_info() -> Result<SystemInfo, String> {
         let script = r#"
 $os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
 $cpu = Get-CimInstance Win32_Processor -ErrorAction SilentlyContinue | Select-Object -First 1
-$gpu = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Select-Object -First 1
+$gpus = @(Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Where-Object {
+    $_.Name -and $_.Name -notmatch 'Parsec|Virtual|Basic Display|Microsoft Remote|RDP|VMware|VBox|Citrix|Mirror|spacedesk'
+})
+$gpu = $gpus | Where-Object { $_.Name -match 'NVIDIA|GeForce|RTX|GTX|Quadro|Radeon\s+RX|Radeon\s+Pro|Intel.*Arc' } | Select-Object -First 1
+if (-not $gpu) { $gpu = $gpus | Select-Object -First 1 }
+if (-not $gpu) { $gpu = Get-CimInstance Win32_VideoController -ErrorAction SilentlyContinue | Select-Object -First 1 }
 $disk = Get-CimInstance Win32_LogicalDisk -Filter "DeviceID='C:'" -ErrorAction SilentlyContinue
 $regVer = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' -ErrorAction SilentlyContinue
 $build = if ($regVer.CurrentBuild) { [string]$regVer.CurrentBuild } else { [string]$os.BuildNumber }
