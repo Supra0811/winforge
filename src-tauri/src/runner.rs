@@ -1,4 +1,4 @@
-use crate::ps::{run_ps_capture, run_ps_streaming, run_streaming};
+use crate::ps::{run_ps_capture, run_ps_streaming};
 use serde::{Deserialize, Serialize};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -211,34 +211,25 @@ try {{
             );
 
             let run_result = if task.kind == "app_install" {
-                let winget_id = task.winget_id.clone().unwrap_or_default();
-                let args = vec![
-                    "install".to_string(),
-                    "--id".to_string(),
-                    winget_id.clone(),
-                    "-e".to_string(),
-                    "--silent".to_string(),
-                    "--accept-package-agreements".to_string(),
-                    "--accept-source-agreements".to_string(),
-                ];
+                let winget_id = task.winget_id.clone().unwrap_or_default().replace('\'', "''");
+                let script = format!(
+                    "winget install --id '{}' -e --silent --accept-package-agreements --accept-source-agreements\nexit $LASTEXITCODE",
+                    winget_id
+                );
                 let app_l = app.clone();
                 let tid = task.id.clone();
-                run_streaming("winget", &args, &cancel_flag, move |is_err, line| {
+                run_ps_streaming(&script, &cancel_flag, move |is_err, line| {
                     emit_log(&app_l, if is_err { "warn" } else { "info" }, &line, Some(&tid));
                 })
             } else if task.kind == "app_uninstall" {
-                let winget_id = task.winget_id.clone().unwrap_or_default();
-                let args = vec![
-                    "uninstall".to_string(),
-                    "--id".to_string(),
-                    winget_id,
-                    "-e".to_string(),
-                    "--silent".to_string(),
-                    "--accept-source-agreements".to_string(),
-                ];
+                let winget_id = task.winget_id.clone().unwrap_or_default().replace('\'', "''");
+                let script = format!(
+                    "winget uninstall --id '{}' -e --silent --accept-source-agreements\nexit $LASTEXITCODE",
+                    winget_id
+                );
                 let app_l = app.clone();
                 let tid = task.id.clone();
-                run_streaming("winget", &args, &cancel_flag, move |is_err, line| {
+                run_ps_streaming(&script, &cancel_flag, move |is_err, line| {
                     emit_log(&app_l, if is_err { "warn" } else { "info" }, &line, Some(&tid));
                 })
             } else {
