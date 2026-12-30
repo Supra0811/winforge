@@ -8,7 +8,7 @@
 
 Baixe a versão compilada diretamente na aba **[Releases](../../releases/latest)**:
 
-- **`WinForge_1.0.0_x64-setup.exe`** — Instalador Windows (NSIS, Português-BR)
+- **`WinForge_1.0.6_x64-setup.exe`** — Instalador Windows (NSIS, Português-BR)
 - **`winforge.exe`** — Executável portátil standalone
 
 ---
@@ -49,6 +49,20 @@ Baixe a versão compilada diretamente na aba **[Releases](../../releases/latest)
 - Botão **Reverter** para desfazer ajustes selecionados.
 - **Console ao vivo** com streaming de stdout/stderr e cancelamento.
 - **Exportar `.ps1`** (UTF-8 com BOM) para rodar em outros PCs recém-formatados.
+
+---
+
+## Windows recém-instalado
+
+Em computadores com o Windows recém-instalado, o **Instalador de Aplicativo** (`Microsoft.DesktopAppInstaller`, que fornece o `winget.exe`) costuma vir em uma versão antiga ou sem dependências registradas, podendo falhar com erro `-1073741819` (`0xC0000005`).
+
+Antes de instalar aplicativos, o WinForge executa automaticamente a etapa **Preparar Winget** (que precisa de internet e pode demorar na primeira execução):
+
+1. Re-registro do pacote `Microsoft.DesktopAppInstaller_8wekyb3d8bbwe`.
+2. Reparo oficial via `Repair-WinGetPackageManager` (módulo `Microsoft.WinGet.Client` da PowerShell Gallery).
+3. Download das dependências x64 e do `Microsoft.DesktopAppInstaller` diretamente da release oficial `microsoft/winget-cli` no GitHub.
+
+Você também pode disparar esse processo manualmente pelo botão **Reparar / atualizar Winget** na aba **Visão Geral** (Manutenção rápida).
 
 ---
 

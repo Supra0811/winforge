@@ -3,6 +3,7 @@ mod ps;
 mod runner;
 mod scanner;
 mod system;
+mod winget;
 
 use runner::AppState;
 

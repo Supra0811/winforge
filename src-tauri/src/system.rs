@@ -196,6 +196,10 @@ pub async fn run_maintenance_action(
     let is_running = state.is_running.clone();
 
     let (title, script) = match action_id.as_str() {
+        "repair_winget" => (
+            "Reparar / atualizar Winget",
+            crate::winget::WINGET_PREPARE_SCRIPT,
+        ),
         "clean_temp" => (
             "Limpeza de arquivos temporários",
             r#"

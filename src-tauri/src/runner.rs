@@ -1,4 +1,5 @@
 use crate::ps::{run_ps_capture, run_ps_streaming};
+use crate::winget::{winget_install_script, winget_uninstall_script, WINGET_PREPARE_SCRIPT};
 use serde::{Deserialize, Serialize};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
@@ -109,8 +110,13 @@ pub async fn execute_queue(
     let is_running = state.is_running.clone();
 
     tauri::async_runtime::spawn_blocking(move || {
+        let needs_winget = request
+            .tasks
+            .iter()
+            .any(|t| t.kind == "app_install" || t.kind == "app_uninstall");
         let total = request.tasks.len()
             + usize::from(request.create_restore_point)
+            + usize::from(needs_winget)
             + usize::from(request.restart_explorer);
 
         let _ = app.emit("runner:start", total);
@@ -195,6 +201,73 @@ try {{
             }
         }
 
+        let mut winget_ready = true;
+        if needs_winget && !cancelled && !cancel_flag.load(Ordering::Relaxed) {
+            step_index += 1;
+            let tid = "__winget_prepare__";
+            let label = "Preparar Winget (Instalador de Aplicativo)";
+            emit_status(&app, tid, label, "running", step_index, total, None);
+            emit_log(
+                &app,
+                "cmd",
+                &format!("▶ [{}/{}] {}", step_index, total, label),
+                Some(tid),
+            );
+            let app_l = app.clone();
+            match run_ps_streaming(WINGET_PREPARE_SCRIPT, &cancel_flag, move |is_err, line| {
+                emit_log(
+                    &app_l,
+                    if is_err { "warn" } else { "info" },
+                    &line,
+                    Some(tid),
+                );
+            }) {
+                Ok((_, true)) => {
+                    cancelled = true;
+                    winget_ready = false;
+                    emit_status(
+                        &app,
+                        tid,
+                        label,
+                        "cancelled",
+                        step_index,
+                        total,
+                        Some("Cancelado"),
+                    );
+                }
+                Ok((0, false)) => {
+                    succeeded += 1;
+                    emit_status(&app, tid, label, "done", step_index, total, None);
+                    emit_log(&app, "ok", "✓ Winget pronto para uso.", Some(tid));
+                }
+                Ok((code, false)) => {
+                    failed += 1;
+                    winget_ready = false;
+                    emit_status(
+                        &app,
+                        tid,
+                        label,
+                        "error",
+                        step_index,
+                        total,
+                        Some(&format!("Código {}", code)),
+                    );
+                    emit_log(
+                        &app,
+                        "error",
+                        "✗ Não foi possível preparar o Winget. As instalações de apps serão puladas.",
+                        Some(tid),
+                    );
+                }
+                Err(e) => {
+                    failed += 1;
+                    winget_ready = false;
+                    emit_status(&app, tid, label, "error", step_index, total, Some(&e));
+                    emit_log(&app, "error", &e, Some(tid));
+                }
+            }
+        }
+
         for task in &request.tasks {
             if cancelled || cancel_flag.load(Ordering::Relaxed) {
                 cancelled = true;
@@ -202,6 +275,26 @@ try {{
             }
 
             step_index += 1;
+            if (task.kind == "app_install" || task.kind == "app_uninstall") && !winget_ready {
+                failed += 1;
+                emit_status(
+                    &app,
+                    &task.id,
+                    &task.label,
+                    "error",
+                    step_index,
+                    total,
+                    Some("Winget indisponível"),
+                );
+                emit_log(
+                    &app,
+                    "error",
+                    &format!("✗ Pulado {}: Winget indisponível.", task.label),
+                    Some(&task.id),
+                );
+                continue;
+            }
+
             emit_status(&app, &task.id, &task.label, "running", step_index, total, None);
             emit_log(
                 &app,
@@ -211,45 +304,16 @@ try {{
             );
 
             let run_result = if task.kind == "app_install" {
-                let winget_id = task.winget_id.clone().unwrap_or_default().replace('\'', "''");
-                let script = format!(
-                    r#"
-if (-not (Get-Command winget -ErrorAction SilentlyContinue)) {{
-    Write-Output 'Winget não encontrado. Baixando App Installer (Windows virgem)...'
-    $msix = Join-Path $env:TEMP 'Microsoft.DesktopAppInstaller.msixbundle'
-    Invoke-WebRequest -Uri 'https://aka.ms/getwinget' -OutFile $msix -UseBasicParsing
-    Add-AppxPackage -Path $msix -ErrorAction Stop
-    Remove-Item $msix -Force -ErrorAction SilentlyContinue
-}}
-$logOut = Join-Path $env:TEMP ("winforge_wg_" + [guid]::NewGuid().ToString('N') + ".log")
-$wgArgs = @('install', '--id', '{winget_id}', '-e', '--silent', '--accept-package-agreements', '--accept-source-agreements')
-$p = Start-Process -FilePath 'winget.exe' -ArgumentList $wgArgs -WindowStyle Hidden -Wait -PassThru -RedirectStandardOutput $logOut
-if (Test-Path $logOut) {{
-    Get-Content $logOut -ErrorAction SilentlyContinue | Where-Object {{ $_.Trim() -ne '' }} | ForEach-Object {{ Write-Output $_ }}
-    Remove-Item $logOut -Force -ErrorAction SilentlyContinue
-}}
-exit $p.ExitCode
-"#
-                );
+                let winget_id = task.winget_id.clone().unwrap_or_default();
+                let script = winget_install_script(&winget_id);
                 let app_l = app.clone();
                 let tid = task.id.clone();
                 run_ps_streaming(&script, &cancel_flag, move |is_err, line| {
                     emit_log(&app_l, if is_err { "warn" } else { "info" }, &line, Some(&tid));
                 })
             } else if task.kind == "app_uninstall" {
-                let winget_id = task.winget_id.clone().unwrap_or_default().replace('\'', "''");
-                let script = format!(
-                    r#"
-$logOut = Join-Path $env:TEMP ("winforge_wg_" + [guid]::NewGuid().ToString('N') + ".log")
-$wgArgs = @('uninstall', '--id', '{winget_id}', '-e', '--silent', '--accept-source-agreements')
-$p = Start-Process -FilePath 'winget.exe' -ArgumentList $wgArgs -WindowStyle Hidden -Wait -PassThru -RedirectStandardOutput $logOut
-if (Test-Path $logOut) {{
-    Get-Content $logOut -ErrorAction SilentlyContinue | Where-Object {{ $_.Trim() -ne '' }} | ForEach-Object {{ Write-Output $_ }}
-    Remove-Item $logOut -Force -ErrorAction SilentlyContinue
-}}
-exit $p.ExitCode
-"#
-                );
+                let winget_id = task.winget_id.clone().unwrap_or_default();
+                let script = winget_uninstall_script(&winget_id);
                 let app_l = app.clone();
                 let tid = task.id.clone();
                 run_ps_streaming(&script, &cancel_flag, move |is_err, line| {
@@ -299,7 +363,12 @@ exit $p.ExitCode
                 }
                 Ok((code, false)) => {
                     failed += 1;
-                    let msg = format!("Saiu com código {}", code);
+                    let msg = if code == -1073741819 {
+                        "Winget travou (0xC0000005). Use 'Reparar Winget' na Visão Geral."
+                            .to_string()
+                    } else {
+                        format!("Saiu com código {}", code)
+                    };
                     emit_status(&app, &task.id, &task.label, "error", step_index, total, Some(&msg));
                     emit_log(
                         &app,

@@ -16,6 +16,7 @@ O **WinForge** segue uma arquitetura desktop híbrida com **Tauri 2**:
 | Rust | `src-tauri/src/scanner.rs` | Avaliação em lote do estado atual dos tweaks (`scan_tweak_states`), pacotes AppX instalados (`scan_installed_bloatware`) e apps via `winget list` (`scan_installed_apps`). |
 | Rust | `src-tauri/src/runner.rs` | Executor sequencial da fila (`execute_queue`, `cancel_execution`), emitindo eventos `runner:start`, `runner:task-status`, `runner:log` e `runner:finished`. |
 | Rust | `src-tauri/src/profiles.rs` | Persistência de perfis em `%APPDATA%\WinForge\profiles\*.json` e exportação de `.ps1` em UTF-8 com BOM na Área de Trabalho. |
+| Rust | `src-tauri/src/winget.rs` | Script de diagnóstico/reparo em 3 estágios do Winget (`WINGET_PREPARE_SCRIPT`) e geradores `winget_install_script` / `winget_uninstall_script`. |
 | Frontend | `src/data/tweaks.ts` | 55 tweaks com `applyScript`, `revertScript` e `checkScript`. |
 | Frontend | `src/data/bloatware.ts` | 33 itens de bloatware com padrões AppX e scripts de remoção. |
 | Frontend | `src/data/apps.ts` | 67 aplicativos com IDs verificados do Winget. |
@@ -31,6 +32,7 @@ O **WinForge** segue uma arquitetura desktop híbrida com **Tauri 2**:
 3. Ao clicar em **Aplicar fila**, o frontend monta a lista de `ExecutionTask` e chama `execute_queue`.
 4. O backend Rust executa em thread dedicada:
    - Opcionalmente cria um Ponto de Restauração (`Checkpoint-Computer`).
-   - Executa cada tarefa sequencialmente (`powershell.exe` para tweaks/debloat ou `winget.exe` para apps), transmitindo cada linha de saída para o **Console**.
+   - Se houver tarefas de app (`app_install` / `app_uninstall`), executa a etapa **Preparar Winget** (`WINGET_PREPARE_SCRIPT`) para validar ou reparar o Instalador de Aplicativo antes de rodar o `winget`.
+   - Executa cada tarefa sequencialmente (`powershell.exe` para tweaks/debloat ou `winget.exe` via `Start-Process` para apps), transmitindo cada linha de saída para o **Console**.
    - Opcionalmente reinicia o `explorer.exe` ao final.
 5. Ao concluir, o frontend dispara um novo scan para atualizar os indicadores `Ativo no PC` e `Instalado`.

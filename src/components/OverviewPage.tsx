@@ -4,6 +4,7 @@ import {
   HardDrive,
   MemoryStick,
   Monitor,
+  PackagePlus,
   Play,
   RefreshCw,
   ShieldCheck,
@@ -270,6 +271,13 @@ export function OverviewPage({
                 desc: "Backup de segurança antes de otimizações",
                 icon: ShieldCheck,
                 action: onCreateRestorePoint,
+              },
+              {
+                id: "repair_winget",
+                title: "Reparar / atualizar Winget",
+                desc: "Necessário em Windows recém-instalado antes de instalar apps",
+                icon: PackagePlus,
+                action: () => onRunMaintenance("repair_winget"),
               },
               {
                 id: "explorer",
