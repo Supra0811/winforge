@@ -1,10 +1,37 @@
 use base64::{engine::general_purpose::STANDARD, Engine as _};
+use std::fs;
 use std::io::{BufRead, BufReader};
+use std::path::PathBuf;
 use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::thread;
 use std::time::Duration;
+
+static TEMP_SCRIPT_SEQ: AtomicU64 = AtomicU64::new(1);
+
+fn wrap_ps_script(script: &str) -> String {
+    format!(
+        "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8\n\
+         $OutputEncoding = [System.Text.Encoding]::UTF8\n\
+         $ProgressPreference = 'SilentlyContinue'\n\
+         $ErrorActionPreference = 'Continue'\n\
+         {}\n",
+        script
+    )
+}
+
+fn write_temp_ps1(script: &str) -> Result<PathBuf, String> {
+    let seq = TEMP_SCRIPT_SEQ.fetch_add(1, Ordering::Relaxed);
+    let pid = std::process::id();
+    let path = std::env::temp_dir().join(format!("winforge_{}_{}.ps1", pid, seq));
+    let wrapped = wrap_ps_script(script);
+    let mut bytes = Vec::with_capacity(wrapped.len() + 3);
+    bytes.extend_from_slice(&[0xEF, 0xBB, 0xBF]);
+    bytes.extend_from_slice(wrapped.as_bytes());
+    fs::write(&path, bytes).map_err(|e| format!("Falha ao criar script temporário: {}", e))?;
+    Ok(path)
+}
 
 #[cfg(target_os = "windows")]
 use std::os::windows::process::CommandExt;
@@ -20,6 +47,7 @@ pub struct CommandResult {
     pub stderr: String,
 }
 
+#[allow(dead_code)]
 pub fn encode_ps_utf16le(script: &str) -> String {
     let wrapped = format!(
         "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8\n\
@@ -37,22 +65,22 @@ pub fn encode_ps_utf16le(script: &str) -> String {
 }
 
 pub fn run_ps_capture(script: &str) -> Result<CommandResult, String> {
-    let encoded = encode_ps_utf16le(script);
+    let temp_path = write_temp_ps1(script)?;
     let mut cmd = Command::new("powershell.exe");
     cmd.args([
         "-NoProfile",
         "-NonInteractive",
         "-ExecutionPolicy",
         "Bypass",
-        "-EncodedCommand",
-        &encoded,
+        "-File",
+        &temp_path.to_string_lossy(),
     ]);
     #[cfg(target_os = "windows")]
     cmd.creation_flags(CREATE_NO_WINDOW);
 
-    let output = cmd
-        .output()
-        .map_err(|e| format!("Falha ao iniciar PowerShell: {}", e))?;
+    let output = cmd.output();
+    let _ = fs::remove_file(&temp_path);
+    let output = output.map_err(|e| format!("Falha ao iniciar PowerShell: {}", e))?;
 
     let stdout = String::from_utf8_lossy(&output.stdout).to_string();
     let stderr = String::from_utf8_lossy(&output.stderr).to_string();
@@ -205,16 +233,18 @@ pub fn run_ps_streaming<F>(
 where
     F: FnMut(bool, String) + Send + 'static,
 {
-    let encoded = encode_ps_utf16le(script);
+    let temp_path = write_temp_ps1(script)?;
     let args = vec![
         "-NoProfile".to_string(),
         "-NonInteractive".to_string(),
         "-ExecutionPolicy".to_string(),
         "Bypass".to_string(),
-        "-EncodedCommand".to_string(),
-        encoded,
+        "-File".to_string(),
+        temp_path.to_string_lossy().to_string(),
     ];
-    run_streaming("powershell.exe", &args, cancel_flag, on_line)
+    let res = run_streaming("powershell.exe", &args, cancel_flag, on_line);
+    let _ = fs::remove_file(&temp_path);
+    res
 }
 
 pub fn clean_ps_json(raw: &str) -> &str {
