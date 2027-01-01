@@ -1,6 +1,6 @@
 import { CheckCircle2, Download, Package, Plus, Star, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
-import { APP_CATEGORY_LABELS } from "../data/apps";
+import { APP_CATEGORY_LABELS, BACKUP_APP_IDS } from "../data/apps";
 import type { AppCategory, AppItem } from "../types";
 
 interface AppsPageProps {
@@ -72,7 +72,11 @@ export function AppsPage({
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return allApps.filter((a) => {
-      if (activeCategory !== "all" && a.category !== activeCategory) return false;
+      if (activeCategory === "backup") {
+        if (a.category !== "backup" && !BACKUP_APP_IDS.has(a.id)) return false;
+      } else if (activeCategory !== "all" && a.category !== activeCategory) {
+        return false;
+      }
       if (q) {
         return (
           a.name.toLowerCase().includes(q) ||
