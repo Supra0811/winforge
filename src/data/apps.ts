@@ -8,12 +8,14 @@ export const APP_CATEGORY_LABELS: Record<AppCategory, string> = {
   gaming: "Jogos e Monitoramento",
   dev3d: "Desenvolvimento e 3D",
   runtimes: "Runtimes e Rede",
+  backup: "Aplicativos Backup",
 };
 
 export const APPS: AppItem[] = [
   // Essenciais e Utilitários (14)
   {
     id: "7zip.7zip",
+    icon: "https://www.google.com/s2/favicons?domain=7-zip.org&sz=64",
     name: "7-Zip",
     description: "Compactador leve e gratuito com suporte a .zip, .rar e .7z.",
     category: "utilities",
@@ -21,12 +23,14 @@ export const APPS: AppItem[] = [
   },
   {
     id: "M2Team.NanaZip",
+    icon: "https://www.google.com/s2/favicons?domain=nanazip.org&sz=64",
     name: "NanaZip",
     description: "Fork moderno do 7-Zip integrado ao menu de contexto do Windows 11.",
     category: "utilities",
   },
   {
     id: "AntibodySoftware.WizTree",
+    icon: "https://www.google.com/s2/favicons?domain=diskanalyzer.com&sz=64",
     name: "WizTree",
     description: "Analisador ultrarrápido de espaço em disco (lê MFT diretamente).",
     category: "utilities",
@@ -34,6 +38,7 @@ export const APPS: AppItem[] = [
   },
   {
     id: "voidtools.Everything",
+    icon: "https://www.google.com/s2/favicons?domain=voidtools.com&sz=64",
     name: "Everything",
     description: "Busca instantânea de qualquer arquivo no computador em milissegundos.",
     category: "utilities",
@@ -41,6 +46,7 @@ export const APPS: AppItem[] = [
   },
   {
     id: "Microsoft.PowerToys",
+    icon: "https://www.google.com/s2/favicons?domain=learn.microsoft.com&sz=64",
     name: "Microsoft PowerToys",
     description: "Suite de produtividade: FancyZones, PowerToys Run, OCR, Color Picker.",
     category: "utilities",
@@ -48,6 +54,7 @@ export const APPS: AppItem[] = [
   },
   {
     id: "Notepad++.Notepad++",
+    icon: "https://www.google.com/s2/favicons?domain=notepad-plus-plus.org&sz=64",
     name: "Notepad++",
     description: "Editor de texto e código leve e extremamente rápido.",
     category: "utilities",
@@ -55,36 +62,42 @@ export const APPS: AppItem[] = [
   },
   {
     id: "ShareX.ShareX",
+    icon: "https://www.google.com/s2/favicons?domain=getsharex.com&sz=64",
     name: "ShareX",
     description: "Captura de tela avançada, gravação de GIF/vídeo e anotações.",
     category: "utilities",
   },
   {
     id: "RevoUninstaller.RevoUninstaller",
+    icon: "https://www.google.com/s2/favicons?domain=revouninstaller.com&sz=64",
     name: "Revo Uninstaller",
     description: "Desinstalador profundo que remove sobras no registro e pastas.",
     category: "utilities",
   },
   {
     id: "Bitwarden.Bitwarden",
+    icon: "https://www.google.com/s2/favicons?domain=bitwarden.com&sz=64",
     name: "Bitwarden",
     description: "Gerenciador de senhas open-source com sincronização criptografada.",
     category: "utilities",
   },
   {
     id: "Rufus.Rufus",
+    icon: "https://www.google.com/s2/favicons?domain=rufus.ie&sz=64",
     name: "Rufus",
     description: "Criador de pendrives bootáveis rápido e confiável.",
     category: "utilities",
   },
   {
     id: "CPUID.CPU-Z",
+    icon: "https://www.google.com/s2/favicons?domain=cpuid.com&sz=64",
     name: "CPU-Z",
     description: "Informações detalhadas de processador, placa-mãe e memória RAM.",
     category: "utilities",
   },
   {
     id: "REALiX.HWiNFO",
+    icon: "https://www.google.com/s2/favicons?domain=hwinfo.com&sz=64",
     name: "HWiNFO64",
     description: "Monitoramento técnico completo de sensores, temperaturas e voltagens.",
     category: "utilities",
@@ -92,12 +105,14 @@ export const APPS: AppItem[] = [
   },
   {
     id: "AutoHotkey.AutoHotkey",
+    icon: "https://www.google.com/s2/favicons?domain=autohotkey.com&sz=64",
     name: "AutoHotkey",
     description: "Automação de atalhos de teclado, macros e scripts para Windows.",
     category: "utilities",
   },
   {
     id: "qBittorrent.qBittorrent",
+    icon: "https://www.google.com/s2/favicons?domain=qbittorrent.org&sz=64",
     name: "qBittorrent",
     description: "Cliente BitTorrent limpo, open-source e sem anúncios.",
     category: "utilities",
@@ -106,12 +121,14 @@ export const APPS: AppItem[] = [
   // Navegadores (6)
   {
     id: "Google.Chrome",
+    icon: "https://www.google.com/s2/favicons?domain=google.com&sz=64",
     name: "Google Chrome",
     description: "Navegador mais popular com ampla compatibilidade de extensões.",
     category: "browsers",
   },
   {
     id: "Brave.Brave",
+    icon: "https://www.google.com/s2/favicons?domain=brave.com&sz=64",
     name: "Brave Browser",
     description: "Baseado em Chromium com bloqueador nativo de anúncios e rastreadores.",
     category: "browsers",
@@ -119,24 +136,28 @@ export const APPS: AppItem[] = [
   },
   {
     id: "Mozilla.Firefox",
+    icon: "https://www.google.com/s2/favicons?domain=mozilla.org&sz=64",
     name: "Mozilla Firefox",
     description: "Navegador independente focado em privacidade e personalização.",
     category: "browsers",
   },
   {
     id: "Vivaldi.Vivaldi",
+    icon: "https://www.google.com/s2/favicons?domain=vivaldi.com&sz=64",
     name: "Vivaldi",
     description: "Navegador altamente customizável com abas em pilha e painéis laterais.",
     category: "browsers",
   },
   {
     id: "Zen-Team.Zen-Browser",
+    icon: "https://www.google.com/s2/favicons?domain=zen-browser.app&sz=64",
     name: "Zen Browser",
     description: "Navegador moderno baseado no Firefox focado em produtividade limpa.",
     category: "browsers",
   },
   {
     id: "LibreWolf.LibreWolf",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "LibreWolf",
     description: "Versão endurecida do Firefox sem telemetria e com privacidade máxima.",
     category: "browsers",
@@ -145,6 +166,7 @@ export const APPS: AppItem[] = [
   // Comunicação e Produtividade (10)
   {
     id: "Discord.Discord",
+    icon: "https://www.google.com/s2/favicons?domain=discord.com&sz=64",
     name: "Discord",
     description: "Chat por voz, vídeo e comunidades para jogos e projetos.",
     category: "communication",
@@ -152,36 +174,42 @@ export const APPS: AppItem[] = [
   },
   {
     id: "Telegram.TelegramDesktop",
+    icon: "https://www.google.com/s2/favicons?domain=telegram.org&sz=64",
     name: "Telegram Desktop",
     description: "Mensageiro rápido baseado na nuvem com suporte a arquivos grandes.",
     category: "communication",
   },
   {
     id: "9NKSQGP7F2NH",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "WhatsApp",
     description: "Aplicativo oficial do WhatsApp Desktop (Microsoft Store).",
     category: "communication",
   },
   {
     id: "Notion.Notion",
+    icon: "https://www.google.com/s2/favicons?domain=notion.so&sz=64",
     name: "Notion",
     description: "Notas, documentação, bancos de dados e organização pessoal.",
     category: "communication",
   },
   {
     id: "Obsidian.Obsidian",
+    icon: "https://www.google.com/s2/favicons?domain=obsidian.md&sz=64",
     name: "Obsidian",
     description: "Base de conhecimento local em Markdown com gráficos e plugins.",
     category: "communication",
   },
   {
     id: "LibreOffice.LibreOffice",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "LibreOffice",
     description: "Suíte de escritório gratuita compatível com Word, Excel e PowerPoint.",
     category: "communication",
   },
   {
     id: "SumatraPDF.SumatraPDF",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "SumatraPDF",
     description: "Leitor minimalista e ultrarrápido de PDF, ePub e quadrinhos.",
     category: "communication",
@@ -189,18 +217,21 @@ export const APPS: AppItem[] = [
   },
   {
     id: "SlackTechnologies.Slack",
+    icon: "https://www.google.com/s2/favicons?domain=slack.com&sz=64",
     name: "Slack",
     description: "Comunicação para equipes de trabalho e canais organizados.",
     category: "communication",
   },
   {
     id: "Zoom.Zoom",
+    icon: "https://www.google.com/s2/favicons?domain=zoom.us&sz=64",
     name: "Zoom Workplace",
     description: "Videoconferências e reuniões online.",
     category: "communication",
   },
   {
     id: "Mozilla.Thunderbird",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "Thunderbird",
     description: "Cliente de e-mail completo e gratuito da Mozilla.",
     category: "communication",
@@ -209,6 +240,7 @@ export const APPS: AppItem[] = [
   // Mídia e Entretenimento (8)
   {
     id: "VideoLAN.VLC",
+    icon: "https://www.google.com/s2/favicons?domain=videolan.org&sz=64",
     name: "VLC Media Player",
     description: "Reprodutor universal de vídeo e áudio que abre praticamente tudo.",
     category: "media",
@@ -216,6 +248,7 @@ export const APPS: AppItem[] = [
   },
   {
     id: "Spotify.Spotify",
+    icon: "https://www.google.com/s2/favicons?domain=spotify.com&sz=64",
     name: "Spotify",
     description: "Streaming de música e podcasts.",
     category: "media",
@@ -223,6 +256,7 @@ export const APPS: AppItem[] = [
   },
   {
     id: "OBSProject.OBSStudio",
+    icon: "https://www.google.com/s2/favicons?domain=obsproject.com&sz=64",
     name: "OBS Studio",
     description: "Padrão para gravação de tela em alta qualidade e transmissões ao vivo.",
     category: "media",
@@ -230,30 +264,35 @@ export const APPS: AppItem[] = [
   },
   {
     id: "HandBrake.HandBrake",
+    icon: "https://www.google.com/s2/favicons?domain=handbrake.fr&sz=64",
     name: "HandBrake",
     description: "Conversor e compressor poderoso de vídeos MP4/MKV.",
     category: "media",
   },
   {
     id: "Audacity.Audacity",
+    icon: "https://www.google.com/s2/favicons?domain=audacityteam.org&sz=64",
     name: "Audacity",
     description: "Editor e gravador de áudio gratuito multipista.",
     category: "media",
   },
   {
     id: "GIMP.GIMP",
+    icon: "https://www.google.com/s2/favicons?domain=gimp.org&sz=64",
     name: "GIMP",
     description: "Editor completo de imagens e pintura digital open-source.",
     category: "media",
   },
   {
     id: "Inkscape.Inkscape",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "Inkscape",
     description: "Editor de gráficos vetoriais SVG profissional e gratuito.",
     category: "media",
   },
   {
     id: "CodecGuide.K-LiteCodecPack.Standard",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "K-Lite Codec Pack Standard",
     description: "Pacote completo de codecs de vídeo/áudio com MPC-HC.",
     category: "media",
@@ -262,6 +301,7 @@ export const APPS: AppItem[] = [
   // Jogos e Monitoramento (8)
   {
     id: "Valve.Steam",
+    icon: "https://www.google.com/s2/favicons?domain=steampowered.com&sz=64",
     name: "Steam",
     description: "Principal plataforma de jogos para PC.",
     category: "gaming",
@@ -269,12 +309,14 @@ export const APPS: AppItem[] = [
   },
   {
     id: "EpicGames.EpicGamesLauncher",
+    icon: "https://www.google.com/s2/favicons?domain=epicgames.com&sz=64",
     name: "Epic Games Launcher",
     description: "Loja e launcher de jogos (Fortnite, Unreal Engine, jogos grátis).",
     category: "gaming",
   },
   {
     id: "Guru3D.Afterburner",
+    icon: "https://www.google.com/s2/favicons?domain=msi.com&sz=64",
     name: "MSI Afterburner",
     description: "Overclock, curva de ventoinha e overlay de FPS/temperatura com RTSS.",
     category: "gaming",
@@ -282,30 +324,35 @@ export const APPS: AppItem[] = [
   },
   {
     id: "GOG.Galaxy",
+    icon: "https://www.google.com/s2/favicons?domain=gog.com&sz=64",
     name: "GOG Galaxy",
     description: "Launcher sem DRM que unifica bibliotecas de jogos.",
     category: "gaming",
   },
   {
     id: "Ubisoft.Connect",
+    icon: "https://www.google.com/s2/favicons?domain=ubisoft.com&sz=64",
     name: "Ubisoft Connect",
     description: "Launcher oficial para jogos da Ubisoft.",
     category: "gaming",
   },
   {
     id: "ElectronicArts.EADesktop",
+    icon: "https://www.google.com/s2/favicons?domain=ea.com&sz=64",
     name: "EA App",
     description: "Launcher oficial para jogos da Electronic Arts.",
     category: "gaming",
   },
   {
     id: "Playnite.Playnite",
+    icon: "https://www.google.com/s2/favicons?domain=playnite.link&sz=64",
     name: "Playnite",
     description: "Organizador open-source para todas as suas bibliotecas de jogos.",
     category: "gaming",
   },
   {
     id: "TechPowerUp.GPU-Z",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "GPU-Z",
     description: "Diagnóstico completo de placas de vídeo NVIDIA, AMD e Intel.",
     category: "gaming",
@@ -314,6 +361,7 @@ export const APPS: AppItem[] = [
   // Desenvolvimento e 3D (13)
   {
     id: "Microsoft.VisualStudioCode",
+    icon: "https://www.google.com/s2/favicons?domain=code.visualstudio.com&sz=64",
     name: "Visual Studio Code",
     description: "Editor de código versátil com vasto ecossistema de extensões.",
     category: "dev3d",
@@ -321,6 +369,7 @@ export const APPS: AppItem[] = [
   },
   {
     id: "Git.Git",
+    icon: "https://www.google.com/s2/favicons?domain=git-scm.com&sz=64",
     name: "Git for Windows",
     description: "Controle de versão distribuído e Git Bash.",
     category: "dev3d",
@@ -328,12 +377,14 @@ export const APPS: AppItem[] = [
   },
   {
     id: "GitHub.cli",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "GitHub CLI",
     description: "Gerencie pull requests, issues e repositórios pelo terminal.",
     category: "dev3d",
   },
   {
     id: "Microsoft.WindowsTerminal",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "Windows Terminal",
     description: "Terminal moderno com abas, GPU e suporte a PowerShell/WSL.",
     category: "dev3d",
@@ -341,54 +392,63 @@ export const APPS: AppItem[] = [
   },
   {
     id: "Python.Python.3.12",
+    icon: "https://www.google.com/s2/favicons?domain=python.org&sz=64",
     name: "Python 3.12",
     description: "Linguagem Python estável amplamente compatível com IA e automações.",
     category: "dev3d",
   },
   {
     id: "OpenJS.NodeJS.LTS",
+    icon: "https://www.google.com/s2/favicons?domain=nodejs.org&sz=64",
     name: "Node.js LTS",
     description: "Runtime JavaScript LTS para aplicações web e ferramentas CLI.",
     category: "dev3d",
   },
   {
     id: "Docker.DockerDesktop",
+    icon: "https://www.google.com/s2/favicons?domain=docker.com&sz=64",
     name: "Docker Desktop",
     description: "Contêineres e ambientes isolados para desenvolvimento local.",
     category: "dev3d",
   },
   {
     id: "Postman.Postman",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "Postman",
     description: "Testes e documentação de APIs REST e GraphQL.",
     category: "dev3d",
   },
   {
     id: "DBeaver.DBeaver.Community",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "DBeaver Community",
     description: "Cliente universal para bancos SQL (PostgreSQL, MySQL, SQLite).",
     category: "dev3d",
   },
   {
     id: "BlenderFoundation.Blender",
+    icon: "https://www.google.com/s2/favicons?domain=blender.org&sz=64",
     name: "Blender",
     description: "Suite completa de modelagem 3D, escultura, animação e renderização.",
     category: "dev3d",
   },
   {
     id: "FreeCAD.FreeCAD",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "FreeCAD",
     description: "Modelador CAD paramétrico open-source para engenharia e impressão 3D.",
     category: "dev3d",
   },
   {
     id: "Gyan.FFmpeg",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "FFmpeg",
     description: "Motor essencial de linha de comando para vídeo, áudio e conversão.",
     category: "dev3d",
   },
   {
     id: "Rustlang.Rustup",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "Rust (rustup)",
     description: "Instalador oficial da toolchain Rust.",
     category: "dev3d",
@@ -397,6 +457,7 @@ export const APPS: AppItem[] = [
   // Runtimes e Rede (8)
   {
     id: "Microsoft.VCRedist.2015+.x64",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "Visual C++ 2015-2022 (x64)",
     description: "Runtime essencial exigido pela maioria dos jogos e programas modernos.",
     category: "runtimes",
@@ -404,6 +465,7 @@ export const APPS: AppItem[] = [
   },
   {
     id: "Microsoft.VCRedist.2015+.x86",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "Visual C++ 2015-2022 (x86)",
     description: "Runtime 32-bit para jogos e ferramentas clássicas.",
     category: "runtimes",
@@ -411,6 +473,7 @@ export const APPS: AppItem[] = [
   },
   {
     id: "Microsoft.DirectX",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "DirectX End-User Runtime",
     description: "Bibliotecas DirectX 9/10/11 exigidas por jogos mais antigos.",
     category: "runtimes",
@@ -418,30 +481,35 @@ export const APPS: AppItem[] = [
   },
   {
     id: "Microsoft.DotNet.DesktopRuntime.8",
+    icon: "https://www.google.com/s2/favicons?domain=dotnet.microsoft.com&sz=64",
     name: ".NET 8 Desktop Runtime",
     description: "Runtime moderno para aplicativos desktop Windows.",
     category: "runtimes",
   },
   {
     id: "Microsoft.DotNet.DesktopRuntime.10",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: ".NET 10 Desktop Runtime",
     description: "Versão mais recente do runtime desktop .NET.",
     category: "runtimes",
   },
   {
     id: "Cloudflare.Warp",
+    icon: "https://www.google.com/s2/favicons?domain=cloudflare.com&sz=64",
     name: "Cloudflare WARP",
     description: "Túnel DNS/VPN leve para navegação rápida e privada.",
     category: "runtimes",
   },
   {
     id: "Tailscale.Tailscale",
+    icon: "https://www.google.com/s2/favicons?domain=tailscale.com&sz=64",
     name: "Tailscale",
     description: "Rede privada mesh simples para conectar seus dispositivos à distância.",
     category: "runtimes",
   },
   {
     id: "RustDesk.RustDesk",
+    icon: "https://www.google.com/s2/favicons?domain=microsoft.com&sz=64",
     name: "RustDesk",
     description: "Acesso remoto open-source rápido e alternativo ao AnyDesk/TeamViewer.",
     category: "runtimes",

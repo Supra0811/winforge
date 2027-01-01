@@ -8,7 +8,8 @@ export type AppCategory =
   | "media"
   | "gaming"
   | "dev3d"
-  | "runtimes";
+  | "runtimes"
+  | "backup";
 
 export type BloatCategory =
   | "ai_bing"
@@ -61,6 +62,7 @@ export interface AppItem {
   name: string;
   description: string;
   category: AppCategory;
+  icon?: string;
   popular?: boolean;
   custom?: boolean;
 }

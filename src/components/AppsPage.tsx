@@ -1,4 +1,4 @@
-import { CheckCircle2, Download, Plus, Star, Trash2 } from "lucide-react";
+import { CheckCircle2, Download, Package, Plus, Star, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { APP_CATEGORY_LABELS } from "../data/apps";
 import type { AppCategory, AppItem } from "../types";
@@ -25,6 +25,28 @@ const CATEGORIES: Array<{ id: "all" | AppCategory; label: string }> = [
     label,
   })),
 ];
+
+function AppIcon({ icon, name }: { icon?: string; name: string }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!icon || failed) {
+    return (
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#262B38] bg-[#0E1014] text-[#8F98AD]">
+        <Package className="h-4 w-4" />
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={icon}
+      alt={name}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className="h-8 w-8 shrink-0 rounded-md border border-[#262B38] bg-[#0E1014] object-contain p-1"
+    />
+  );
+}
 
 export function AppsPage({
   apps,
@@ -203,8 +225,10 @@ export function AppsPage({
                     checked={selected}
                     onChange={() => onToggleSelect(app.id)}
                     aria-label={`Selecionar ${app.name}`}
-                    className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#3B82F6]"
+                    className="mt-2 h-4 w-4 shrink-0 cursor-pointer accent-[#3B82F6]"
                   />
+
+                  <AppIcon icon={app.icon} name={app.name} />
 
                   <div
                     className="min-w-0 flex-1 cursor-pointer"
